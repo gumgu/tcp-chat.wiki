@@ -2,7 +2,7 @@
 - 사용자는 **채팅방에 입장**하여 다른 사용자와 메시지를 주고받을 수 있다.
 - 채팅방에 입장한 사용자에게 동일한 메시지가 전송된다.
 
-## 클래스간의 관계
+## 이전 버전의 클래스간 관계
 #### TcpMultichatServer
 <image src="https://github.com/gumgu/tcp-chat/assets/87007010/3e5914d9-e84b-4d09-88cd-80b2ac404383" width="30%"></image>
 - 기존 서버 코드 구조는 그림과 같다.
@@ -12,7 +12,8 @@
    - 채팅방 기능을 추가하면서 이러한 구조를 유지하기 위해, 사용자 정보를 저장하는 Map 객체 위에 **채팅방을 관리하는 또 다른 Map 객체를 추가**하는 **계층적 데이터 구조**를 선택했다.
       - ```Map<String, Map<String, DataOutputStream>> rooms;```
 
-## 계층적 자료 구조(Map) 선택
+## 해결 방법
+### 1. 계층적 자료 구조(Map) 선택
 ```java
 package main.java.server;
 
@@ -132,7 +133,7 @@ public class TcpIpMultichatServer {
 
 ```
 
-## 클래스(POJO)로 변경
+### 2. 클래스(POJO)로 변경
 가독성이나 확장성 부분에서 너무 부족하다고 생각되어 채팅방 개념을 ```Room```클래스로 분리하고, 이 채팅방을 ```RoomManager```에서 관리하는 방식으로 변경했다.
 
 ### 변경된 클래스 관계
