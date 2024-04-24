@@ -6,7 +6,7 @@
 #### TcpMultichatServer
 <image src="https://github.com/gumgu/tcp-chat/assets/87007010/3e5914d9-e84b-4d09-88cd-80b2ac404383" width="30%"></image>
 - 기존 서버 코드 구조는 그림과 같다.
-   - 클라이언트로부터 입력을 받아 처리하는 ```ServerReceiver```라는 **내부 클래스(Inner Class)**를 포함한다.
+   - 클라이언트로부터 입력을 받아 처리하는 ```ServerReceiver```라는 **내부 클래스(Inner Class)** 를 포함한다.
    - ```ServerReceiver```는 클라이언트의 메시지를 받아 모든 참가자에게 전송하는 ```sendToRoomAll()``` 메서드를 호출한다.
 - 현 구조에서 ```ServerReceiver```가 **상위 클래스**(```TcpMultichatServer```)의 인스턴스 변수```clients```와 ```sendToAll()```에 직접 접근할 수 있는 것이 장점이라고 생각했다.
    - 채팅방 기능을 추가하면서 이러한 구조를 유지하기 위해, 사용자 정보를 저장하는 Map 객체 위에 **채팅방을 관리하는 또 다른 Map 객체를 추가**하는 **계층적 데이터 구조**를 선택했다.
